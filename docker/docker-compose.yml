@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: shipit-web
+    ports:
+      - "80:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
