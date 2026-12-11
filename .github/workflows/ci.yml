@@ -29,6 +29,7 @@ jobs:
       - name: Validate Docker Compose files
         env:
           CLOUDFLARED_TUNNEL_TOKEN: "ci-validation-placeholder"
+          GF_SECURITY_ADMIN_PASSWORD: "ci-validation-placeholder"
         run: |
           docker compose -f docker/docker-compose.yml config --quiet
           docker compose -f monitoring/docker-compose.yml config --quiet
