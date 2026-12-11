@@ -9,3 +9,13 @@ services:
     environment:
       - PORT=3000
     restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: shipit-cloudflared
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARED_TUNNEL_TOKEN:?Set CLOUDFLARED_TUNNEL_TOKEN in environment or .env}
+    depends_on:
+      - web
+    restart: unless-stopped

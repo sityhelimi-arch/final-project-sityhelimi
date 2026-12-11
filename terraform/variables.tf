@@ -59,9 +59,9 @@ variable "instance_type" {
 }
 
 variable "admin_ssh_cidr" {
-  description = "Authorized CIDR allowed SSH port 22 on public security group"
+  description = "Authorized /32 CIDR allowed SSH port 22 on public security group"
   type        = string
-  default     = "0.0.0.0/0"
+  default     = "103.232.219.46/32"
 }
 
 variable "ecr_repo_name" {

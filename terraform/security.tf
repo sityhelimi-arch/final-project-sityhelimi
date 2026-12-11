@@ -12,7 +12,7 @@ resource "aws_security_group" "public" {
   }
 
   ingress {
-    description = "SSH access from authorized CIDR"
+    description = "SSH access from restricted admin IP"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -50,6 +50,14 @@ resource "aws_security_group" "private" {
     to_port     = 22
     protocol    = "tcp"
     cidr_blocks = [var.vpc_cidr]
+  }
+
+  ingress {
+    description = "Node Exporter scraped by monitoring server"
+    from_port   = 9100
+    to_port     = 9100
+    protocol    = "tcp"
+    cidr_blocks = ["${var.monitoring_private_ip}/32"]
   }
 
   egress {
